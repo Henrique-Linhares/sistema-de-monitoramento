@@ -1,5 +1,6 @@
 import {SafeAreaProvider} from "react-native-safe-area-context";
 import {View} from "react-native";
+import {styles} from "./HeaderStyles";
 
 export default function Header () {
     return (

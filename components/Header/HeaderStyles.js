@@ -1,6 +1,6 @@
-import {StyleSheet} from "react-native";
+import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const stylesHeader = StyleSheet.create({
     container: {
         backgroundColor: '#1565C0',
         paddingHorizontal: 16,

@@ -1,19 +1,21 @@
 // Autores: Henrique Linhares, João Vitor Colleto
 
 import { useState } from 'react';
-import { FlatList, Modal, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Modal, SectionList, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import Header from './components/Header/Header';
 import { Card } from './components/Card/Card';
-import { dados } from './api/data.js';
+import { getDadosComoSections } from './api/data.js';
 import { styles } from './GlobalStyles';
 
-const maquinaAlerta= {
+const maquinaAlerta = {
     id: 'm1',
     nome: 'Torno CNC - T01',
     mensagem: 'Máquina Torno CNC - T01 requer inspeção preventiva imediatamente. Verifique o nível de óleo.',
 };
+
+const sections = getDadosComoSections();
 
 export default function App() {
     const [modalVisivel, setModalVisivel] = useState(true);
@@ -28,43 +30,42 @@ export default function App() {
         setModalVisivel(false);
     };
 
-    const renderSetor = ({ item: setor }) => (
-        <View key={setor.id}>
-            <Text style={styles.setorTitulo}>SETOR: {setor.setor}</Text>
-            <View style={styles.grid}>
-                {setor.maquinas.map((maquina) => (
-                    <Card key={maquina.id} maquina={maquina} />
-                ))}
-            </View>
+    const renderItem = ({ item: linha }) => (
+        <View style={styles.grid}>
+            {linha.maquinas.map((maquina) => (
+                <Card key={maquina.id} maquina={maquina} />
+            ))}
         </View>
+    );
+
+    const renderSectionHeader = ({ section }) => (
+        <Text style={styles.setorTitulo}>SETOR: {section.title}</Text>
     );
 
     return (
         <SafeAreaProvider>
-            <View style={[styles.root, { paddingTop: 40 }]}>
+            <View style={styles.root}>
                 <StatusBar style="light" />
                 <Header />
 
-                <FlatList
-                    data={dados}
-                    keyExtractor={(item) => item.id}
-                    renderItem={renderSetor}
+                <SectionList
+                    sections={sections}
+                    keyExtractor={(item) => item.rowId}
+                    renderItem={renderItem}
+                    renderSectionHeader={renderSectionHeader}
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
+                    stickySectionHeadersEnabled={false}
                 />
 
                 <Modal
                     visible={modalVisivel}
                     transparent
                     animationType="fade"
-                    onRequestClose={() => setModalVisivel(false)}
+                    onRequestClose={handleIgnorar}
                 >
                     <View style={styles.overlay}>
                         <View style={styles.modalBox}>
-                            <View style={styles.iconCircle}>
-                                <Text style={styles.iconText}>⚠️</Text>
-                            </View>
-
                             <Text style={styles.modalTitulo}>ALERTA DE MANUTENÇÃO</Text>
                             <Text style={styles.modalMensagem}>{maquinaAlerta.mensagem}</Text>
 

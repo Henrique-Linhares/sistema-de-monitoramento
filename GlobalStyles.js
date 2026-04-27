@@ -1,4 +1,4 @@
-import {StyleSheet} from "react-native";
+import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
     root: {
@@ -19,11 +19,9 @@ export const styles = StyleSheet.create({
     },
     grid: {
         flexDirection: 'row',
-        flexWrap: 'wrap',
         gap: 10,
+        marginBottom: 10,
     },
-
-    // Modal
     overlay: {
         flex: 1,
         backgroundColor: 'rgba(0,0,0,0.55)',
@@ -42,11 +40,9 @@ export const styles = StyleSheet.create({
         shadowRadius: 12,
         elevation: 10,
     },
-    iconCircle: {
-        marginBottom: 12,
-    },
     iconText: {
         fontSize: 48,
+        marginBottom: 12,
     },
     modalTitulo: {
         fontSize: 18,

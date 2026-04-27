@@ -1,28 +1,30 @@
-import {SafeAreaProvider, useSafeAreaInsets} from 'react-native-safe-area-context';
-import { View, Text, TextInput} from 'react-native';
-import { styles } from "./HeaderStyles.js";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View, Text, TextInput, Image } from 'react-native';
+import { stylesHeader } from './HeaderStyles.js';
 
 export default function Header() {
     const insets = useSafeAreaInsets();
 
     return (
-        <SafeAreaProvider>
-        <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
-            <View style={styles.logoBox}>
-                <Text style={styles.logoText}>SENAI</Text>
+        <View style={[stylesHeader.container, { paddingTop: insets.top + 12 }]}>
+            <View style={stylesHeader.logoBox}>
+                <Image
+                    source={require('../../assets/images.png')}
+                    style={stylesHeader.image}
+                    resizeMode="contain"
+                />
             </View>
 
-            <Text style={styles.titulo}>SMCI - Monitoramento Industrial</Text>
+            <Text style={stylesHeader.titulo}>Monitoramento Industrial</Text>
 
-            <View style={styles.supervisorBox}>
-                <Text style={styles.supervisorLabel}>Supervisor Ativo:</Text>
+            <View style={stylesHeader.supervisorBox}>
+                <Text style={stylesHeader.supervisorLabel}>Supervisor Ativo:</Text>
                 <TextInput
-                    style={styles.supervisorInput}
+                    style={stylesHeader.supervisorInput}
                     defaultValue="Henrique"
                     placeholderTextColor="#999"
                 />
             </View>
         </View>
-        </SafeAreaProvider>
     );
 }

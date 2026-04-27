@@ -1,8 +1,10 @@
-import {StyleSheet} from "react-native";
+import { Dimensions, StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+const CARD_WIDTH = (Dimensions.get('window').width - 12 * 2 - 10) / 2;
+
+export const stylesCard = StyleSheet.create({
     card: {
-        width: 120,
+        width: CARD_WIDTH,
         backgroundColor: '#fff',
         borderRadius: 10,
         padding: 12,
@@ -30,6 +32,9 @@ export const styles = StyleSheet.create({
     },
     statusOff: {
         color: '#e53935',
+    },
+    statusManutencao: {
+        color: '#f57c00',
     },
     icone: {
         marginVertical: 6,
